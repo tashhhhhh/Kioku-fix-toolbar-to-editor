@@ -17,9 +17,10 @@ Fixes the top toolbar to the top of the editor within Kioku (`tashhhhhh/Kioku-fi
 
 ## Git, Review & Verification Policy
 
-<!-- control-center:fragment id="git-and-review" version="1" -->
+<!-- control-center:fragment id="git-and-review" version="2" -->
 - **Branching**: Work on Conventional Branches (`feat/...`, `fix/...`, `chore/...`, or an exact user-supplied name).
 - **Merging**: **Never merge to the default branch until the user explicitly approves.** Merge with `git merge --no-ff` (never squash), commit message `merge: <what landed>` with a short body and `Co-authored-by: tashhhhhh <tashhhhhh@users.noreply.github.com>`.
+- **Verify live PR status before citing unmerged PRs**: Always check live GitHub state (`gh pr view <N> --json state,mergedAt` or `gh pr list --state open`, per the `verify-pr-status` skill) on the current turn before mentioning any PR as open, pending, or unmerged—users merge PRs between turns, so cached memory causes false "merge PR #X" prompts.
 - **Honest verification boundaries**: Always separate what ran and passed here from untested environments, devices, or external integrations.
 <!-- /control-center:fragment -->
 
